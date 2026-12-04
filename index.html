@@ -220,10 +220,38 @@
       <span class="badge" style="background: rgba(94, 136, 158, 0.16); color: #9EC3D6; border: 1px solid #5E889E;">🎁 FREE COMPANION EDITION</span>
       <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 14px;">Get a Free Chapter + <span style="color: #6B9BB3;">The SME Data Starter Kit</span></h2>
       <p style="color: #cbd5e1; margin-bottom: 28px;">Join founders and learners receiving plain-English data breakdowns and new product releases from Willa Abraham, MSc.</p>
-      <form action="#" method="POST" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
-        <input type="email" name="email" required placeholder="Enter your email address..." style="padding: 14px 18px; border-radius: 10px; border: 1px solid #334155; min-width: 280px; font-size: 15px; color: #0f172a;" />
-        <button type="submit" class="btn" style="background: #4A748A; color: #ffffff; padding: 14px 24px; font-size: 15px; border: 1px solid #5E889E; border-radius: 10px;">Unlock Free Chapter →</button>
+           <form id="twevix-lead-form" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+        <input type="email" name="email" id="lead-email" required placeholder="Enter your email address..." style="padding: 14px 18px; border-radius: 10px; border: 1px solid #334155; min-width: 280px; font-size: 15px; color: #0f172a;" />
+        <button type="submit" id="lead-btn" class="btn" style="background: #4A748A; color: #ffffff; padding: 14px 24px; font-size: 15px; border: 1px solid #5E889E; border-radius: 10px;">Unlock Free Chapter →</button>
       </form>
+      <p id="lead-status" style="color: #9EC3D6; font-size: 14px; font-weight: 600; margin-top: 14px; display: none;"></p>
+
+      <script>
+        document.getElementById('twevix-lead-form').addEventListener('submit', function(e) {
+          e.preventDefault();
+          var btn = document.getElementById('lead-btn');
+          var status = document.getElementById('lead-status');
+          var formData = new FormData(this);
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+
+          fetch('YOUR_GOOGLE_SCRIPT_URL', { method: 'POST', body: formData, mode: 'no-cors' })
+            .then(function() {
+              status.style.display = 'block';
+              status.textContent = '✅ Unlocked! Check your inbox for your Free Chapter & SME Data Starter Kit.';
+              document.getElementById('https://script.google.com/macros/s/AKfycbxVm_cwsiwo7QNwTF-j_GVzzxXwB6sKylZAYGyV9J7RkIrV8vfqPW2rNG4IzebIh8iNmw/exec').reset();
+              btn.disabled = false;
+              btn.textContent = 'Unlock Free Chapter →';
+            })
+            .catch(function() {
+              status.style.display = 'block';
+              status.textContent = '⚠️ Something went wrong. Please try again.';
+              btn.disabled = false;
+              btn.textContent = 'Unlock Free Chapter →';
+            });
+        });
+      </script>
+
     </div>
   </section>
 
