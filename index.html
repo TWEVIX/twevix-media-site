@@ -1,64 +1,90 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Twevix Media™ | Publishing, Research & AI Storytelling by TWEVIX Z LTD</title>
-  <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    
+    /* Header */
+    header { background: #0B192C; color: #ffffff; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 50; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .brand span { color: #38bdf8; }
+    .brand-sub { font-size: 12px; color: #94a3b8; border-left: 1px solid #334155; padding-left: 12px; margin-left: 12px; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; color: #cbd5e1; font-weight: 500; }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-btns { display: flex; gap: 10px; }
+    .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: 0.2s; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline { border: 1px solid #475569; color: #ffffff; }
+    .btn-outline:hover { border-color: #38bdf8; }
+
+    /* Hero */
+    .hero { background: #0B192C; color: #ffffff; padding: 80px 0; border-bottom: 1px solid #1e293b; }
+    .badge { display: inline-block; background: #172554; color: #93c5fd; border: 1px solid #1e40af; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.5px; margin-bottom: 20px; }
+    .hero h1 { font-size: 44px; font-weight: 800; line-height: 1.15; max-width: 780px; margin-bottom: 20px; }
+    .hero h1 span { color: #38bdf8; }
+    .hero p { font-size: 18px; color: #cbd5e1; max-width: 680px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-actions .btn { padding: 14px 24px; font-size: 15px; }
+
+    /* Sections & Cards */
+    .section { padding: 72px 0; }
+    .section-white { background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+    .section-tag { color: #2563eb; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+    .section-title { font-size: 32px; font-weight: 800; margin-bottom: 12px; color: #0f172a; }
+    .section-desc { font-size: 16px; color: #475569; max-width: 680px; margin-bottom: 40px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .card-tag { font-size: 11px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 6px; display: inline-block; margin-bottom: 14px; }
+    .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+    .card p { font-size: 14px; color: #475569; margin-bottom: 20px; }
+    .card-link { font-size: 14px; font-weight: 700; color: #2563eb; }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer { background: #060d17; color: #94a3b8; padding: 56px 0; font-size: 13px; }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; border-bottom: 1px solid #1e293b; padding-bottom: 32px; margin-bottom: 24px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: #cbd5e1; font-weight: 600; }
+    @media (max-width: 768px) { .nav-links, .brand-sub { display: none; } .hero h1 { font-size: 32px; } }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
+<body>
 
-  <header class="sticky top-0 z-50 bg-[#0B192C] text-white border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <a href="#" class="text-xl font-extrabold tracking-tight">
-          Twevix <span class="text-blue-400">Media™</span>
-        </a>
-        <span class="hidden md:inline-block text-xs text-slate-400 border-l border-slate-700 pl-3">
-          by TWEVIX Z LTD • UK &amp; Rwanda
-        </span>
+  <header>
+    <div class="container nav-bar">
+      <div>
+        <a href="#" class="brand">Twevix <span>Media™</span></a>
+        <span class="brand-sub">by TWEVIX Z LTD • UK &amp; Rwanda</span>
       </div>
-      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
-        <a href="#books" class="hover:text-white transition">Book Series</a>
-        <a href="#video-hub" class="hover:text-white transition">Video &amp; Audio</a>
-        <a href="#research" class="hover:text-white transition">Research &amp; Insights</a>
-        <a href="#ecosystem" class="hover:text-white transition">Ecosystem</a>
+      <nav class="nav-links">
+        <a href="#books">Book Series</a>
+        <a href="#video">Video &amp; Audio</a>
+        <a href="#research">Research</a>
+        <a href="#ecosystem">Ecosystem</a>
       </nav>
-      <div class="flex items-center space-x-3">
-        <a href="#newsletter" class="hidden sm:inline-block text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-600 hover:border-blue-400 transition">
-          🎁 Free Chapter
-        </a>
-        <a href="#books" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg shadow transition">
-          Explore Books
-        </a>
+      <div class="nav-btns">
+        <a href="#newsletter" class="btn btn-outline">🎁 Free Chapter</a>
+        <a href="#books" class="btn btn-primary">Explore Books</a>
       </div>
     </div>
   </header>
 
-  <section class="bg-[#0B192C] text-white py-20 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-950 text-blue-300 border border-blue-800 mb-6">
-          PUBLISHING, RESEARCH &amp; AI STORYTELLING ARM
-        </span>
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-6">
-          Making Complex Data, AI &amp; HealthTech <span class="text-blue-400">Accessible to Everyone.</span>
-        </h1>
-        <p class="text-lg text-slate-300 leading-relaxed mb-8">
-          The official media and publishing house of <strong>TWEVIX Z LTD</strong>—home to the <em>Simplifying Data Analytics to a Toddler</em> 3-series book collection, executive research insights, and plain-English AI explainer media.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#books" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3.5 rounded-lg shadow-lg transition">
-            Explore the 3-Book Series →
-          </a>
-          <a href="#research" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3.5 rounded-lg border border-slate-700 transition">
-            Read Research &amp; Whitepapers
-          </a>
-        </div>
+  <section class="hero">
+    <div class="container">
+      <span class="badge">PUBLISHING, RESEARCH &amp; AI STORYTELLING ARM</span>
+      <h1>Making Complex Data, AI &amp; HealthTech <span>Accessible to Everyone.</span></h1>
+      <p>The official media and publishing house of <strong>TWEVIX Z LTD</strong>—home to the <em>Simplifying Data Analytics to a Toddler</em> 3-series book collection, executive research insights, and plain-English AI explainer media.</p>
+      <div class="hero-actions">
+        <a href="#books" class="btn btn-primary">Explore the 3-Book Series →</a>
+        <a href="#research" class="btn btn-outline">Read Research &amp; Whitepapers</a>
       </div>
     </div>
   </section>
