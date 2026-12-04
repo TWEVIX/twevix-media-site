@@ -1,298 +1,149 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TWEVIX MEDIA™ | Accessible Data Intelligence & Publishing</title>
-  <meta name="description" content="The official publishing and media imprint of Twevix. Making complex data analytics simple and accessible from toddlers to executives." />
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              dark: '#0F172A',
-              slate: '#334155',
-              muted: '#64748B',
-              border: '#CBD5E1',
-              surface: '#F8FAFC',
-              accent: '#1E293B',
-            }
-          }
-        }
-      }
+  <title>Twevix Media™ | Visual Data Storybooks, Applied Workbooks &amp; Executive Kits</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --navy: #0B192C;
+      --navy-light: #132743;
+      --slate-bg: #F8FAFC;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --cyan: #0EA5E9;
+      --cyan-light: #38BDF8;
+      --amber: #F59E0B;
+      --amber-hover: #FBBF24;
+      --emerald: #10B981;
+      --border: #E2E8F0;
     }
-  </script>
-</head>
-<body class="bg-white text-brand-dark antialiased selection:bg-slate-900 selection:text-white">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--slate-bg); color: var(--text-main); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 group">
-        <!-- Optional: Replace span below with <img src="assets/twevix-media-logo.png" alt="TWEVIX MEDIA" class="h-7"> -->
-        <span class="font-mono text-sm font-bold tracking-widest uppercase text-slate-900">
-          TWEVIX MEDIA<span class="text-slate-400">™</span>
-        </span>
+    /* NAVBAR */
+    header { position: sticky; top: 0; z-index: 100; background: rgba(11, 25, 44, 0.97); color: #fff; border-bottom: 1px solid #1E293B; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .brand img { height: 44px; width: auto; background: transparent; border-radius: 0; padding: 0; object-fit: contain; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+    .brand-title span { color: var(--cyan-light); }
+    .brand-sub { font-size: 10px; color: #94A3B8; display: block; }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; font-weight: 500; color: #CBD5E1; white-space: nowrap; }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+
+    /* BUTTONS */
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: none; transition: 0.2s; text-align: center; }
+    .btn-amber { background: var(--amber); color: var(--navy); }
+    .btn-amber:hover { background: var(--amber-hover); }
+    .btn-cyan { background: var(--cyan); color: var(--navy); }
+    .btn-cyan:hover { background: var(--cyan-light); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-outline { background: transparent; border: 1px solid #475569; color: #fff; }
+    .btn-outline:hover { border-color: #fff; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    /* HERO */
+    .hero { background: var(--navy); color: #fff; padding: 56px 0 72px; border-bottom: 1px solid #1E293B; }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+    .pill { display: inline-block; background: var(--navy-light); border: 1px solid rgba(56, 189, 248, 0.35); color: #7DD3FC; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .hero h1 { font-size: 42px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .hero h1 span { color: var(--cyan-light); }
+    .hero p { font-size: 17px; color: #CBD5E1; margin-bottom: 24px; max-width: 620px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .hero-note { font-size: 12px; color: #94A3B8; }
+
+    /* PREVIEW CARD (MATCHING SANDBOX CARD) */
+    .sandbox-card { background: var(--navy-light); border: 1px solid #334155; border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+    .sandbox-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 16px; font-size: 12px; }
+    .dots { display: flex; align-items: center; gap: 6px; color: #94A3B8; font-family: monospace; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .badge-live { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; padding: 3px 8px; border-radius: 6px; font-family: monospace; font-weight: 700; font-size: 11px; }
+    .sim-box { background: var(--navy); border: 1px solid #334155; border-radius: 12px; padding: 16px; margin: 14px 0; }
+    .sim-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+    .sim-slider { width: 100%; accent-color: var(--cyan-light); cursor: pointer; margin: 8px 0; }
+    .sha-bar { background: #07101D; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-family: monospace; color: #94A3B8; margin-bottom: 16px; }
+
+    /* SECTIONS */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .sec-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan); display: block; margin-bottom: 8px; }
+    .sec-head h2 { font-size: 32px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .sec-head p { color: var(--text-muted); font-size: 15px; }
+
+    /* GRID CARDS */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .card-featured { border: 2px solid var(--amber); }
+    .card-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #E0F2FE; color: #075985; margin-bottom: 12px; }
+    .card-tag-amber { background: #FEF3C7; color: #92400E; }
+    .card-tag-emerald { background: #D1FAE5; color: #065F46; }
+    .cover-slot { width: 100%; height: 190px; background: #F1F5F9; border: 1px dashed #CBD5E1; border-radius: 12px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #64748B; font-size: 12px; font-family: monospace; }
+    .cover-slot img { height: 100%; width: auto; object-fit: contain; }
+    .card h3 { font-size: 21px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .card p { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .check-list { list-style: none; margin-bottom: 24px; }
+    .check-list li { font-size: 14px; margin-bottom: 10px; padding-left: 22px; position: relative; color: #334155; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--cyan); font-weight: 800; }
+    .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .card-actions .btn { flex: 1; }
+
+    /* TOOLKIT BANNER */
+    .toolkit-banner { margin-top: 40px; background: linear-gradient(135deg, #0B192C 0%, #132743 100%); color: #fff; border-radius: 18px; padding: 32px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .toolkit-info { display: flex; gap: 18px; align-items: flex-start; }
+    .toolkit-info img { width: 92px; height: 92px; background: transparent; border-radius: 0; padding: 0; object-fit: contain; flex-shrink: 0; }
+    .toolkit-form { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 18px; border-radius: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #CBD5E1; font-size: 13px; color: var(--navy); background: #fff; }
+    .input-dark { background: var(--navy-light); border-color: #334155; color: #fff; }
+
+    /* AUTHOR & ECOSYSTEM */
+    .author-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+    .ecosystem-box { background: var(--navy); color: #fff; border-radius: 16px; padding: 28px; border: 1px solid #334155; }
+    .eco-link { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--navy-light); border: 1px solid #334155; border-radius: 10px; margin-top: 12px; transition: 0.2s; }
+    .eco-link:hover { border-color: var(--cyan-light); }
+
+    /* READER DISPATCH & FOOTER */
+    .verify-sec { background: #F1F5F9; border-top: 1px solid var(--border); text-align: center; }
+    .verify-box { max-width: 520px; margin: 20px auto 0; display: flex; gap: 10px; }
+    footer { background: var(--navy); color: #94A3B8; padding: 40px 0; border-top: 1px solid #1E293B; font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .toolkit-banner, .author-layout { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <!-- Optional: Replace with <img src="logo.png" alt="Twevix Media Logo" /> -->
+        <div>
+          <span class="brand-title">TWEVIX <span>MEDIA™</span></span>
+          <span class="brand-sub">Visual Data Storybooks &amp; Executive Kits</span>
+        </div>
       </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-        <a href="#catalog" class="hover:text-slate-900 transition-colors">Series 1–3</a>
-        <a href="#workbooks" class="hover:text-slate-900 transition-colors">Workbooks & Kits</a>
-        <a href="#author" class="hover:text-slate-900 transition-colors">Author</a>
-        <a href="#updates" class="hover:text-slate-900 transition-colors">Updates</a>
+      <nav class="nav-links">
+        <a href="#series">Book Series 1–3</a>
+        <a href="#workbooks">Practical Workbooks</a>
+        <a href="#starter-kit">SME Starter Kit</a>
+        <a href="#author">Author &amp; Imprint</a>
       </nav>
 
-      <!-- Mobile Menu Button -->
-      <button id="menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 text-slate-700 hover:text-slate-900">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 text-sm font-medium text-slate-700">
-      <a href="#catalog" class="block py-1 hover:text-slate-900">Series 1–3</a>
-      <a href="#workbooks" class="block py-1 hover:text-slate-900">Workbooks & Kits</a>
-      <a href="#author" class="block py-1 hover:text-slate-900">Author</a>
-      <a href="#updates" class="block py-1 hover:text-slate-900">Updates</a>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="border-b border-slate-200 bg-white">
-    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
-      <div class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-4">
-          Publishing &amp; Educational Imprint // media.twevix.com
-        </p>
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-tight mb-6">
-          Simplifying Data Analytics from Toddlers to Executives.
-        </h1>
-        <p class="text-lg text-slate-600 leading-relaxed mb-8">
-          TWEVIX MEDIA™ publishes visual storybooks, applied data workbooks, and executive starter kits engineered to turn complex analytical concepts into clear, everyday intuition.
-        </p>
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#catalog" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors">
-            Explore the Book Series
-          </a>
-          <a href="#workbooks" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-300 rounded-md transition-colors">
-            Download Starter Kits
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Book Series Catalog -->
-  <section id="catalog" class="py-20 bg-slate-50/60 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-12">
-        <p class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-2">Published Catalog</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Books &amp; Visual Storybooks</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-        <!-- Series 01 -->
-        <article class="bg-white border border-slate-200 rounded-lg p-7 flex flex-col justify-between hover:border-slate-300 transition-colors">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="font-mono text-xs uppercase tracking-wider text-slate-500">Series 01 // Foundation</span>
-              <span class="font-mono text-xs px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded">Available</span>
-            </div>
-            <!-- Cover Thumbnail Placeholder -->
-            <div class="w-full h-48 bg-slate-100 border border-slate-200 rounded mb-5 flex items-center justify-center overflow-hidden">
-              <!-- Replace with: <img src="assets/series-1-cover.jpg" alt="Simplifying Data Analytics to a Toddler" class="h-full object-contain"> -->
-              <span class="font-mono text-xs text-slate-400">[ Series 1 Cover Image ]</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">
-              Simplifying Data Analytics to a Toddler
-            </h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              An illustrated, jargon-free introduction to core data concepts—sorting, patterns, anomalies, and decision-making—explained through familiar everyday moments.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <a href="REPLACE_WITH_SERIES_1_KDP_LINK" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-slate-900 hover:text-slate-600">
-              Buy on Amazon KDP &rarr;
-            </a>
-            <a href="REPLACE_WITH_SERIES_1_PREVIEW_LINK" target="_blank" rel="noopener" class="font-mono text-xs text-slate-500 hover:text-slate-900">
-              Sample Spread
-            </a>
-          </div>
-        </article>
-
-        <!-- Series 02 -->
-        <article class="bg-white border border-slate-200 rounded-lg p-7 flex flex-col justify-between hover:border-slate-300 transition-colors">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="font-mono text-xs uppercase tracking-wider text-slate-500">Series 02 // Applied Practice</span>
-              <span class="font-mono text-xs px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded">Series 2</span>
-            </div>
-            <div class="w-full h-48 bg-slate-100 border border-slate-200 rounded mb-5 flex items-center justify-center overflow-hidden">
-              <!-- Replace with: <img src="assets/series-2-cover.jpg" alt="Putting Data to Work" class="h-full object-contain"> -->
-              <span class="font-mono text-xs text-slate-400">[ Series 2 Cover Image ]</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">
-              Putting Data to Work
-            </h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Bridging foundational data literacy and real-world execution. Includes hands-on "Try It Yourself" practical spreads covering data cleaning, governance, and fairness.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <a href="REPLACE_WITH_SERIES_2_KDP_LINK" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-slate-900 hover:text-slate-600">
-              View Edition &rarr;
-            </a>
-            <a href="REPLACE_WITH_SERIES_2_WORKBOOK_LINK" target="_blank" rel="noopener" class="font-mono text-xs text-slate-500 hover:text-slate-900">
-              Practical Spreads
-            </a>
-          </div>
-        </article>
-
-        <!-- Series 03 -->
-        <article class="bg-white border border-slate-200 rounded-lg p-7 flex flex-col justify-between hover:border-slate-300 transition-colors">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="font-mono text-xs uppercase tracking-wider text-slate-500">Series 03 // Strategy &amp; Systems</span>
-              <span class="font-mono text-xs px-2.5 py-0.5 bg-slate-900 text-white rounded">New Release</span>
-            </div>
-            <div class="w-full h-48 bg-slate-100 border border-slate-200 rounded mb-5 flex items-center justify-center overflow-hidden">
-              <!-- Replace with: <img src="assets/series-3-cover.jpg" alt="Series 3 Visual Storybook" class="h-full object-contain"> -->
-              <span class="font-mono text-xs text-slate-400">[ Series 3 Cover Image ]</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">
-              Visual Data Strategy &amp; Decision Systems (Series 3)
-            </h3>
-  <section id="workbooks" class="py-20 bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-12">
-        <p class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-2">Companion Toolkits</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Starter Kits &amp; Practical Workbooks</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 bg-slate-50 border border-slate-200 rounded-lg flex flex-col justify-between">
-          <div>
-            <p class="font-mono text-xs text-slate-500 mb-2">KIT // 01</p>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">SME Data Starter Kit</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Ready-to-use templates, KPI checklists, and structured guides built for small and medium enterprises adopting data-driven operations.
-            </p>
-          </div>
-          <a href="REPLACE_WITH_GOOGLE_DRIVE_SME_KIT_LINK" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 px-4 text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-100 rounded transition-colors">
-            Access Starter Kit &rarr;
-          </a>
-        </div>
-
-        <div class="p-6 bg-slate-50 border border-slate-200 rounded-lg flex flex-col justify-between">
-          <div>
-            <p class="font-mono text-xs text-slate-500 mb-2">WORKBOOK // 02</p>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">Series 2 &amp; 3 Practical Spreads</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Printable "Try It Yourself" exercises and the 4-page executive workbook designed to reinforce visual chapters through active problem-solving.
-            </p>
-          </div>
-          <a href="REPLACE_WITH_GOOGLE_DRIVE_WORKBOOKS_LINK" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 px-4 text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-100 rounded transition-colors">
-            Download Workbooks &rarr;
-          </a>
-        </div>
-
-        <div class="p-6 bg-slate-50 border border-slate-200 rounded-lg flex flex-col justify-between">
-          <div>
-            <p class="font-mono text-xs text-slate-500 mb-2">APPLIED TRAINING // 03</p>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">TechYatch Lab Cohort</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Pair your reading with hands-on applied analytics training, internship pathways, and industry certification via our sister platform.
-            </p>
-          </div>
-          <a href="https://techyatchlab.com" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 px-4 text-xs font-mono uppercase tracking-wider font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded transition-colors">
-            Visit TechYatch Lab &rarr;
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Author & Reader Updates -->
-  <section id="author" class="py-20 bg-slate-50/60 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-      <div class="md:col-span-7">
-        <p class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-2">About the Author &amp; Architect</p>
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Willa Abraham</h2>
-        <p class="text-sm text-slate-600 leading-relaxed mb-4">
-          Willa Abraham is the founder and principal architect of <strong>Twevix</strong> and <strong>TechYatch Lab</strong>, an MSc Data Science for Business alumna of the University of Stirling, and a doctoral researcher.
-        </p>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Through TWEVIX MEDIA™, she designs visual publishing systems and applied learning frameworks that demystify analytics, artificial intelligence, and decision intelligence for learners, founders, and enterprise teams worldwide.
-        </p>
-      </div>
-
-      <div id="updates" class="md:col-span-5 bg-white border border-slate-200 rounded-lg p-7">
-        <p class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-2">Reader Dispatch</p>
-        <h3 class="text-lg font-bold text-slate-900 mb-2">Get New Releases &amp; Sample Chapters</h3>
-        <p class="text-xs text-slate-600 leading-relaxed mb-5">
-          Receive notifications when new visual series, companion workbooks, and starter kits are released.
-        </p>
-        <form action="REPLACE_WITH_FORMSPREE_ENDPOINT_URL" method="POST" class="space-y-3">
-          <div>
-            <label for="email" class="sr-only">Email address</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              placeholder="Enter your email address"
-              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:border-slate-900"
-            />
-          </div>
-          <button
-            type="submit"
-            class="w-full py-2.5 px-4 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors"
-          >
-            Join Reader List
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-white py-12">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <p class="font-mono text-sm font-bold tracking-widest uppercase text-slate-900 mb-1">
-          TWEVIX MEDIA™
-        </p>
-        <p class="text-xs text-slate-500">
-          Published by Twevix Media &copy; 2026 Twevix. All rights reserved.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-6 text-xs font-mono text-slate-600">
-        <a href="https://twevix.com" target="_blank" rel="noopener" class="hover:text-slate-900">twevix.com</a>
-        <a href="https://techyatchlab.com" target="_blank" rel="noopener" class="hover:text-slate-900">techyatchlab.com</a>
-        <a href="mailto:REPLACE_WITH_CONTACT_EMAIL" class="hover:text-slate-900">Contact Imprint</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-  </script>
-</body>
-</html>
+      <div class="nav-actions">
