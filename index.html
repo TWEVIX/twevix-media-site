@@ -56,21 +56,23 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: #cbd5e1; font-weight: 600; }
     @media (max-width: 768px) { .nav-links, .brand-sub { display: none; } .hero h1 { font-size: 32px; } }
   </style>
+    </style>
+  <base target="_blank" />
+</head>
+
 </head>
 <body>
 
   <header>
     <div class="container nav-bar">
-            <div style="display: flex; align-items: center;">
+      <div style="display: flex; align-items: center;">
         <a href="#" class="brand" style="display: inline-flex; align-items: center; gap: 10px;">
-                <a href="#" class="brand" style="display: inline-flex; align-items: center; gap: 10px;">
           <img src="logo.png" alt="Twevix Media Logo" style="height: 32px; width: auto; border-radius: 6px; object-fit: contain;" />
-          <span>Twevix <span style="color: #38bdf8;">Media™</span></span>
+          <span>Twevix <span style="color: #6B9BB3;">Media™</span></span>
         </a>
-
-         
         <span class="brand-sub">by TWEVIX Z LTD • UK &amp; Rwanda</span>
       </div>
+
 
       <nav class="nav-links">
         <a href="#books">Book Series</a>
@@ -280,6 +282,15 @@
       <p>© 2026 TWEVIX Z LTD. All rights reserved. Trademarks include Twevix Media™, TechYatch Lab™, Twevix Care™, Twevix Pulse™, and Twevix Enterprise™.</p>
     </div>
   </footer>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+      link.setAttribute('target', '_self');
+    });
+  </script>
+</body>
+</html>
 
 </body>
 </html>
