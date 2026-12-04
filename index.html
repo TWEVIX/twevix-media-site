@@ -235,14 +235,15 @@
           btn.disabled = true;
           btn.textContent = 'Sending...';
 
-          fetch('YOUR_GOOGLE_SCRIPT_URL', { method: 'POST', body: formData, mode: 'no-cors' })
+          fetch('https://script.google.com/macros/s/AKfycbzOJzVtSNnkrsYxb04ws4bM0jjrrJtz_B-wXktbyFyJvhxXq3Yxjwj-m6nXBWPiLKygrQ/exec', { method: 'POST', body: formData, mode: 'no-cors' })
             .then(function() {
               status.style.display = 'block';
               status.textContent = '✅ Unlocked! Check your inbox for your Free Chapter & SME Data Starter Kit.';
-              document.getElementById('https://script.google.com/macros/s/AKfycbxVm_cwsiwo7QNwTF-j_GVzzxXwB6sKylZAYGyV9J7RkIrV8vfqPW2rNG4IzebIh8iNmw/exec').reset();
+              document.getElementById('twevix-lead-form').reset();
               btn.disabled = false;
               btn.textContent = 'Unlock Free Chapter →';
             })
+
             .catch(function() {
               status.style.display = 'block';
               status.textContent = '⚠️ Something went wrong. Please try again.';
