@@ -25,11 +25,11 @@
     a { text-decoration: none; color: inherit; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-    /* NAVBAR (Matches techyatchlab.com) */
+    /* NAVBAR */
     header { position: sticky; top: 0; z-index: 100; background: rgba(11, 25, 44, 0.97); color: #fff; border-bottom: 1px solid #1E293B; }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
     .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-    .brand img { height: 44px; width: auto; background: transparent; border-radius: 0; padding: 0; object-fit: contain; }
+    .brand img { height: 44px; width: auto; background: transparent; object-fit: contain; }
     .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: block; line-height: 1.1; }
     .brand-title span { color: var(--cyan-light); }
     .brand-sub { font-size: 10px; color: #94A3B8; display: block; }
@@ -79,7 +79,7 @@
     .sec-head h2 { font-size: 32px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
     .sec-head p { color: var(--text-muted); font-size: 15px; }
 
-    /* FILTER TABS (FOR FUTURE MEDIA EXPANSION) */
+    /* FILTER TABS */
     .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
     .filter-btn { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: #fff; color: var(--text-muted); cursor: pointer; transition: 0.2s; }
     .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
@@ -104,17 +104,15 @@
     .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .card-actions .btn { flex: 1; }
 
-    /* TOOLKIT BANNER (Matches techyatchlab.com) */
+    /* TOOLKIT BANNER */
     .toolkit-banner { margin-top: 40px; background: linear-gradient(135deg, #0B192C 0%, #132743 100%); color: #fff; border-radius: 18px; padding: 32px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; border: 1px solid rgba(56, 189, 248, 0.3); }
     .toolkit-info { display: flex; gap: 18px; align-items: flex-start; }
-    .toolkit-info img { width: 84px; height: 84px; background: transparent; border-radius: 0; padding: 0; object-fit: contain; flex-shrink: 0; }
+    .toolkit-info img { width: 84px; height: 84px; background: transparent; object-fit: contain; flex-shrink: 0; }
     .toolkit-form { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 18px; border-radius: 14px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #CBD5E1; font-size: 13px; color: var(--navy); background: #fff; }
-    .input-dark { background: var(--navy-light); border-color: #334155; color: #fff; }
 
     /* AUTHOR & ECOSYSTEM */
-    .author-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+    .author-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; }
     .ecosystem-box { background: var(--navy); color: #fff; border-radius: 16px; padding: 28px; border: 1px solid #334155; }
     .eco-link { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--navy-light); border: 1px solid #334155; border-radius: 10px; margin-top: 12px; transition: 0.2s; }
     .eco-link:hover { border-color: var(--cyan-light); }
@@ -130,3 +128,15 @@
       .hero-grid, .grid-2, .grid-3, .toolkit-banner, .author-layout { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="./twevix-media-logo.png" onerror="this.src='./techyatch-logo.png?v=2'" alt="Twevix Media Logo" />
+        <div>
+          <span class="brand-title">Twevix <span>Media™</span></span>
