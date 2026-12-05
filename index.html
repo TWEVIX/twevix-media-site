@@ -32,10 +32,19 @@
     
     /* Header */
     header { background: #0B192C; color: #ffffff; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 50; }
-    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
-    .brand span { color: #38bdf8; }
-    .brand-sub { font-size: 12px; color: #94a3b8; border-left: 1px solid #334155; padding-left: 12px; margin-left: 12px; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-emblem { width: 48px; height: 48px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35)); }
+    .brand-text-group { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-main-title { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: #ffffff; text-transform: uppercase; }
+    .brand-main-title span { color: #38bdf8; }
+    .brand-tagline { font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; color: #94a3b8; text-transform: uppercase; margin-top: 4px; }
+    @media (max-width: 640px) {
+      .brand-main-title { font-size: 18px; }
+      .brand-tagline { font-size: 9px; letter-spacing: 1px; }
+      .brand-emblem { width: 40px; height: 40px; }
+    }
+
     .nav-links { display: flex; gap: 24px; font-size: 14px; color: #cbd5e1; font-weight: 500; }
     .nav-links a:hover { color: #ffffff; }
     .nav-btns { display: flex; gap: 10px; }
