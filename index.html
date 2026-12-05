@@ -300,7 +300,8 @@
         btn.disabled = true;
         btn.textContent = 'Sending...';
 
-        fetch('https://google.com', { method: 'POST', body: formData, mode: 'no-cors' })
+        fetch('https://script.google.com/macros/s/AKfycbyaEJPhLuNTZj66bqO3i45sto-Foi3f-9_dMOGURL8kmbnNgUnfU9VAn-y4uMJzmsJqRQ/exec', { method: 'POST', body: formData, mode: 'no-cors' })
+
           .then(function() {
             status.style.display = 'block';
             status.textContent = '✅ Unlocked! Check your inbox for your Free Chapter & SME Data Starter Kit.';
